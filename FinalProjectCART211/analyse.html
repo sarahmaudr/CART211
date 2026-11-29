@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="assets/music_sheet.png">
+    <meta name="author" content="Sarah-Maude Roy">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="default.css">
+    <title>Analysing Your Taste</title>
+</head>
+<body>
+<div id="wrapper">
+    <main>
+        <h2 class="analysing">Analysing your musical preferences...</h2>
+        <div class="rule"></div>
+
+        <div class="stage">
+            <div class="log-lines" id="log"></div>
+            <div class="curtain"></div>
+        </div>
+
+        <div class="bar"><span></span></div>
+    
+
+        <div class="progress">9 / 10 <div class="dots"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="on"></span><span></span></div></div>
+    </main>
+    <footer>© Sarah-Maude Roy, CART 211, Fall 2026, Final Project</footer>
+</div>
+<script src="script.js"></script>
+<script>
+    // Show what was stored during the visit, one line at a time.
+    const items = [
+        ['soundtrack', 'Soundtrack chosen'],
+        ['emotion',    'Emotion felt'],
+        ['style',      'Arrangement preferred'],
+        ['like1',      'Reaction to track 1'],
+        ['atmos',      'Atmosphere'],
+        ['composer',   'Composer'],
+        ['like2',      'Reaction to track 2']
+    ];
+    const log = document.getElementById('log');
+    let i = 0;
+    const timer = setInterval(() => {
+        if (i >= items.length) { clearInterval(timer); return; }
+        const value = sessionStorage.getItem(items[i][0]) || 'no data';
+        const line = document.createElement('p');
+        line.textContent = '> ' + items[i][1] + ': ' + value;
+        log.appendChild(line);
+        i++;
+    }, 650);
+
+    // After 6.5 seconds, reveal the profile.
+    setTimeout(() => { window.location.href = 'profile.html'; }, 6500);
+</script>
+</body>
+</html>

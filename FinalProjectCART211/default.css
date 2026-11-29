@@ -49,12 +49,12 @@ main {
 
 /* ---------- Titles ---------- */
 h1, h2 {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-weight: 900;
+    font-family: 'Uncial Antiqua', Georgia, serif;
+    font-weight: 400;
     color: var(--gold);
     text-align: center;
     margin: 0;
-    line-height: 1.05;
+    line-height: 1.15;
     text-shadow: 0 0 24px rgba(212,164,90,0.35);
 }
 h1 { font-size: clamp(2rem, 6.5vh, 4rem); letter-spacing: 0.01em; }
@@ -75,14 +75,6 @@ h2 { font-size: clamp(1.5rem, 5vh, 2.3rem); }
     margin: 2.5vh auto 3vh;
     background: var(--gold);
     position: relative;
-}
-.rule::after {
-    content: "";
-    position: absolute;
-    left: 50%; top: -5px;
-    width: 10px; height: 10px;
-    background: var(--gold);
-    transform: translateX(-50%) rotate(45deg);
 }
 
 /* ---------- Page 1 ---------- */
@@ -187,20 +179,21 @@ h2 { font-size: clamp(1.5rem, 5vh, 2.3rem); }
 }
 .card:hover,
 .cardP:hover { transform: translateY(-6px); box-shadow: 0 0 26px rgba(212,164,90,0.5); }
-.card.selected { box-shadow: 0 0 34px rgba(212,164,90,0.75); }
+.card.selected { box-shadow: 0 0 34px rgba(212,164,90,0.75); background-color:#d4a45a; color:var(--black);}
+.card.selected h3 { color: var(--black); }
 
 .card h3,
 .cardP h3 {
     margin: 1.2vh 0 0.4vh;
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 1rem;
+    font-family: 'Uncial Antiqua', Georgia, serif;
+    font-size: 0.9rem;
     color: var(--gold);
 }
 .card p { margin: 0; font-size: 1rem; }
 .card .im,
 .cardP .im { border: 1px solid var(--gold); }
 .card audio,
-.cardP audio { display: block; width: 100%; height: 36px; margin-top: 1.5vh; }
+.cardP audio { display: block; width: 100%; height: 36px; margin-top: 1.5vh; color-scheme: dark; }
 
 /* Page 3 and 6 */
 .card.tag {
@@ -243,7 +236,7 @@ h2 { font-size: clamp(1.5rem, 5vh, 2.3rem); }
 }
 .like h3 { margin: 0; font-size: 2.2rem; }
 .like:hover { transform: translateY(-6px); box-shadow: 0 0 26px rgba(212,164,90,0.5); }
-.like.selected { box-shadow: 0 0 34px rgba(212,164,90,0.75); }
+.like.selected { box-shadow: 0 0 34px rgba(212,164,90,0.75); background-color: #d4a45a;}
 
 /* ---------- Progress indicator ---------- */
 .progress {
@@ -289,6 +282,137 @@ a:focus-visible, button:focus-visible, .card:focus-visible, .like:focus-visible 
     .like:hover { transform: none; }
 }
 
+/* ---------- Page 9: curtain + analysis ---------- */
+.analysing { animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: 0.55; } }
+
+.stage {
+    position: relative;
+    width: min(900px, 94%);
+    height: 40vh;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 0%, rgba(212,164,90,0.25), var(--black) 70%);
+    outline: 1px solid var(--gold);
+    outline-offset: 3px;
+}
+.log-lines { padding: 3.5vh 34px; text-align: left; }
+.log-lines p {
+    margin: 0 0 1.2vh;
+    font-size: clamp(1rem, 2.6vh, 1.3rem);
+    color: var(--gold);
+    text-shadow: 0 0 10px rgba(212,164,90,0.6);
+}
+
+.curtain {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: repeating-linear-gradient(90deg, var(--red-dark) 0, var(--red) 22px, var(--red-dark) 44px);
+    box-shadow: inset 0 -14px 30px rgba(0,0,0,0.6);
+    animation: rise 6s ease-in-out 0.6s forwards;
+}
+@keyframes rise { to { transform: translateY(-102%); } }
+
+.bar {
+    width: min(900px, 94%);
+    height: 6px;
+    margin-top: 3vh;
+    outline: 1px solid var(--gold);
+}
+.bar span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--gold);
+    box-shadow: 0 0 12px var(--gold);
+    animation: fill 6s linear forwards;
+}
+@keyframes fill { to { width: 100%; } }
+
+/* ---------- Page 10: profile ticket ---------- */
+.ticket {
+    position: relative;
+    display: flex;
+    width: min(1000px, 94%);
+    background: rgba(142,36,41,0.18);
+    outline: 1px solid var(--gold);
+    outline-offset: 3px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+.ticket-main {
+    flex: 1.35;
+    padding: 4vh 44px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.kicker {
+    margin: 0 0 1.5vh;
+    font-size: 0.95rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--parchment);
+}
+.ticket-main h2 { font-size: clamp(2rem, 6.5vh, 3.4rem); }
+.profile-text {
+    margin: 0 0 3vh;
+    font-size: 0.9rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    line-height: 1.4;
+}
+.label {
+    margin: 0 0 1.4vh;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+.chips { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.chip {
+    padding: 6px 22px;
+    font-size: 1.05rem;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    background: rgba(212,164,90,0.08);
+}
+
+/* Right side: the ticket stub with a dashed tear line */
+.ticket-stub {
+    position: relative;
+    flex: 1;
+    padding: 4vh 30px;
+    border-left: 2px dashed var(--gold);
+}
+.ticket-stub::before,
+.ticket-stub::after {
+    content: "";
+    position: absolute;
+    left: -14px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--black);
+}
+.ticket-stub::before { top: -14px; }
+.ticket-stub::after  { bottom: -14px; }
+
+.recorded .row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0.9vh 0;
+    border-bottom: 1px dotted rgba(212,164,90,0.4);
+    font-size: clamp(0.9rem, 2.2vh, 1.05rem);
+}
+.recorded .row span:first-child { color: var(--parchment); opacity: 0.8; }
+.recorded .row span:last-child  { color: var(--gold); font-weight: 600; text-align: right; }
+
 /* =====================================================
    600px and below
    ===================================================== */
@@ -311,4 +435,10 @@ a:focus-visible, button:focus-visible, .card:focus-visible, .like:focus-visible 
 
     .choicesP { gap: 16px; }
     .like { width: 80px; height: 80px; }
+
+    .ticket { flex-direction: column; }
+    .ticket-stub { border-left: none; border-top: 2px dashed var(--gold); }
+    .ticket-stub::before, .ticket-stub::after { top: -14px; bottom: auto; }
+    .ticket-stub::before { left: -14px; }
+    .ticket-stub::after  { left: auto; right: -14px; }
 }
