@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Page 5 : clicking a card selects it and logs the choice.
+    // Page 5-8 : clicking a card selects it and logs the choice.
     document.querySelectorAll('.like').forEach(like => {
         like.addEventListener('click', () => {
             const group = like.dataset.group;

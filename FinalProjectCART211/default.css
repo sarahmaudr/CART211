@@ -49,8 +49,9 @@ main {
 
 /* ---------- Titles ---------- */
 h1, h2 {
-    font-family: 'Uncial Antiqua', Georgia, serif;
+    font-family: 'Ribeye', Georgia, serif;
     font-weight: 400;
+    font-style: normal;
     color: var(--gold);
     text-align: center;
     margin: 0;
@@ -185,8 +186,9 @@ h2 { font-size: clamp(1.5rem, 5vh, 2.3rem); }
 .card h3,
 .cardP h3 {
     margin: 1.2vh 0 0.4vh;
-    font-family: 'Uncial Antiqua', Georgia, serif;
+    font-family: 'IBM Plex Serif', Georgia, serif;
     font-size: 0.9rem;
+    font-style: normal;
     color: var(--gold);
 }
 .card p { margin: 0; font-size: 1rem; }
